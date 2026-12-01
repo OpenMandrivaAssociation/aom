@@ -23,7 +23,7 @@
 #define gitdate 2020.06.11
 
 Name:		aom
-Version:	3.14.1
+Version:	3.15.3
 Release:	%{?gitdate:0.%{gitdate}.}1
 Summary:	Royalty-free next-generation video format
 Group:		System/Libraries
@@ -31,7 +31,7 @@ License:	BSD
 URL:		https://aomedia.org/
 # Source for git snapshots should be taken from: https://aomedia.googlesource.com/aom/
 # 6054fae.... is the commit hash for the v3.7.0 tag
-Source0:	https://aomedia.googlesource.com/aom/+archive/aom-33c921efad52392d6c7047a6768a1337cd106998.tar.gz
+Source0:	https://aomedia.googlesource.com/aom/+archive/v%{version}.tar.gz
 Patch0:		aom-3.0.0-rc1-fix-build-of-analyzer.patch
 BuildRequires:	cmake
 BuildRequires:	ninja
@@ -42,7 +42,7 @@ BuildRequires:	perl(Getopt::Long)
 BuildRequires:	wxgtku3.1-devel
 %endif
 BuildRequires:	yasm
-Provides:	av1 = %{version}-%{release}
+Provides:	av1 = %{EVRD}
 # aomanalyzer has been removed upstream
 Obsoletes:	%{name}-extra-tools < %{EVRD}
 
@@ -71,7 +71,7 @@ video format.
 %package -n %{develname}
 Summary:	Development files for aom
 Group:		Development/C
-Requires:	%{libname} = %{version}-%{release}
+Requires:	%{libname} = %{EVRD}
 
 %description -n %{develname}
 Development files for aom, the royalty-free next-generation 
@@ -80,7 +80,7 @@ video format.
 %package -n %{staticname}
 Summary:	Static library files for aom
 Group:		Development/C
-Requires:	%{develname} = %{version}-%{release}
+Requires:	%{develname} = %{EVRD}
 
 %description -n %{staticname}
 Static library files for aom, the royalty-free next-generation 
@@ -99,8 +99,8 @@ video format.
 %package -n %{devel32name}
 Summary:	Development files for aom (32-bit)
 Group:		Development/C
-Requires:	%{develname} = %{version}-%{release}
-Requires:	%{lib32name} = %{version}-%{release}
+Requires:	%{develname} = %{EVRD}
+Requires:	%{lib32name} = %{EVRD}
 
 %description -n %{devel32name}
 Development files for aom, the royalty-free next-generation 
@@ -109,7 +109,7 @@ video format.
 %package -n %{static32name}
 Summary:	Static library files for aom (32-bit)
 Group:		Development/C
-Requires:	%{devel32name} = %{version}-%{release}
+Requires:	%{devel32name} = %{EVRD}
 
 %description -n %{static32name}
 Static library files for aom, the royalty-free next-generation 
