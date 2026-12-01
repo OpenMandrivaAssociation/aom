@@ -35,6 +35,10 @@ Source0:	https://aomedia.googlesource.com/aom/+archive/v%{version}.tar.gz
 Patch0:		aom-3.0.0-rc1-fix-build-of-analyzer.patch
 BuildRequires:	cmake
 BuildRequires:	ninja
+%if %{with compat32}
+# clang -m32 links through the i686 cross sysroot.
+BuildRequires:	cross-i686-openmandriva-linux-gnu-clang
+%endif
 BuildRequires:	doxygen
 BuildRequires:	graphviz
 BuildRequires:	perl(Getopt::Long)
